@@ -2,6 +2,27 @@
 description: Bienvenido al sitio web de Acme Corporation, el principal creador de formas digitales del planeta; ofrecemos creaciones precisas listas para usar.
 subtitle: Dando forma al **mundo** en el que **vives**
 explore: blog
+testimonials:
+  - author: Brad
+    from: Fictional Incorporated
+    content: >
+              We have been using the shapes from Acme
+              in our products for ages. They are
+              precise, smooth, and very well built.
+
+
+  - author: Random
+    from: Random Education
+    content: >
+             Sharp and sturdy - Just like you want them.
+
+
+  - author: Richter
+    from: Richter Measures
+    content: >
+             Undoubted accuracy. Safety guarantee.
+             We love what Acme delivers.
+
 ---
 
 Acme es **lo mejor**
