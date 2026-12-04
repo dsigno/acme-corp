@@ -5,19 +5,18 @@
     {{with default .Summary .Description}}
       <meta name="description" content="{{.}}">
     {{end}}
-    <meta name="viewport"
+    <meta name="viewport" 
       content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet"
+    <link rel="stylesheet" 
       href="{{ site.BaseURL }}/index.css">
     {{$title := default site.Title .Title}}
     {{with $title}}<title>{{.}}</title>{{end}}
   </head>
   <body class="{{block "bodyClass" .}}{{end}}">
-
     {{block "header" .}}
       <header>
       <a href="{{ site.BaseURL | relLangURL }}">
-      <img src="{{ site.BaseURL }}/image/logo.svg" alt="Acme Logo"
+      <img src="{{ site.BaseURL }}/image/logo.svg" alt="Acme Logo" 
                width="48" />
           Acme Corporation
       </a>
@@ -35,7 +34,6 @@
         {{end}}
       </header>
     {{ end }}
-
     {{block "body" .}}
       <main>
         {{with .Title}}
@@ -48,7 +46,6 @@
         </div>
       </main>
     {{end}}
-
     {{block "footer" .}}
       <footer class="dark">
         {{with site.Menus.footer }}
@@ -63,21 +60,21 @@
         </nav>
         {{end}}
         <ul>
-          {{with site.Author.facebook}}
+          {{with site.Params.author.facebook}}
             <li>
               <a href="{{.}}" aria-label="Facebook">
                 <i class="  icon-facebook"></i>
               </a>
             </li>
           {{end}}
-          {{with site.Author.twitter}}
+          {{with site.Params.author.twitter}}
             <li>
               <a href="{{.}}" aria-label="Twitter">
                 <i class="icon-twitter"></i>
               </a>
             </li>
           {{end}}
-          {{with site.Author.email}}
+          {{with site.Params.author.email}}
             <li>
               <a href="mailto:{{.}}" aria-label="email">
                 <i class="icon-email"></i>
@@ -86,8 +83,7 @@
           {{end}}
         </ul>
         <div>{{.Param "copyright" | markdownify}}</div>
-      </footer>
-    {{end}}
-
+    </footer>
+  {{end}}
   </body>
 </html>
