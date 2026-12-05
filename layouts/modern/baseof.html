@@ -5,9 +5,9 @@
     {{with default .Summary .Description}}
       <meta name="description" content="{{.}}">
     {{end}}
-    <meta name="viewport" 
+    <meta name="viewport"
       content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" 
+    <link rel="stylesheet"
       href="{{ site.BaseURL }}/index.css">
     {{$title := default site.Title .Title}}
     {{with $title}}<title>{{.}}</title>{{end}}
@@ -16,7 +16,7 @@
     {{block "header" .}}
       <header>
       <a href="{{ site.BaseURL | relLangURL }}">
-      <img src="{{ site.BaseURL }}/image/logo.svg" alt="Acme Logo" 
+      <img src="{{ site.BaseURL }}/image/logo.svg" alt="Acme Logo"
                width="48" />
           Acme Corporation
       </a>
@@ -48,17 +48,7 @@
     {{end}}
     {{block "footer" .}}
       <footer class="dark">
-        {{with site.Menus.footer }}
-        <nav>
-          <ul>
-          {{range .}}
-          <li>
-            <a href="{{.URL}}">{{.Name | humanize}}</a>
-          </li>
-          {{end}}
-          </ul>
-        </nav>
-        {{end}}
+        {{ partial "menu.html" . }}
         <ul>
           {{with site.Params.author.facebook}}
             <li>
