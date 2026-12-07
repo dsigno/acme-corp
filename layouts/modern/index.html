@@ -54,7 +54,7 @@
       (where site.RegularPages
       ".Section" "in" site.Params.mainSections)
     }}
-    <section id="blog">
+      <section id="blog">
         <h1>From our blog</h1>
         <ul class="posts">
           {{range first 3 .}}
@@ -71,7 +71,7 @@
           </li>
           {{end}}
         </ul>
-    </section>
+      </section>
     {{end}}
     {{with .Param "testimonials"}}
     <section id="testimonials">
