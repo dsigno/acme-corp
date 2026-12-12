@@ -1,0 +1,8 @@
+author:
+  name: "Acme Corporation"
+  email: "contact@example.org"
+  facebook: "https://facebook.com/example"
+  twitter: "https://twitter.com/example"
+  location: New York
+  phone: (999) 999-9999
+  hours: "**Mon-Fri:** 9:00AM - 6:00PM, ET"
