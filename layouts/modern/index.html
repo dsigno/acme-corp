@@ -56,29 +56,15 @@
         </ul>
       </section>
     {{end}}
-    {{with 
-      (where site.RegularPages 
+    {{with
+      (where site.RegularPages
       ".Section" "in" site.Params.mainSections)
-    }} 
+    }}
     <section id="blog">
         <h1>From our blog</h1>
         <ul class="posts">
           {{range first 3 .}}
-          <li class="post">
-            <a href="{{.Permalink}}">
-            {{$title := .Title}}
-            {{with (.Resources.GetMatch "cover.*")}}
-              <img alt="{{$title}}" loading="lazy" src="{{(.Resize "1000x").Permalink}}" />
-            {{end}}
-              <h2>
-                {{.Title}}
-              </h2>
-              <article>
-                {{.Summary}} 
-              </article>
-              <div>Read More</div>
-            </a>
-          </li>
+            {{partialCached "card.html" . .Permalink}}
           {{end}}
         </ul>
     </section>

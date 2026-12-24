@@ -1,5 +1,5 @@
-{{define "bodyClass"}} 
-{{ path.Dir .Page.FirstSection.File.Path }} page 
+{{define "bodyClass"}}
+{{ path.Dir .Page.FirstSection.File.Path }} page
 {{end}}
 
 {{define "body"}}
@@ -23,30 +23,40 @@
     </div>
   </main>
   <aside>
-    <section> 
-      <h2>Information</h2> 
+    <section>
+      <h2>Information</h2>
       <p>{{.Summary}}</p>
     </section>
     <section>
       <h2>Reading time</h2>
-      <p>{{.ReadingTime}} min.</p> 
+      <p>{{.ReadingTime}} min.</p>
     </section>
     <section>
       <h2>Word Count</h2>
-      <p>≈ {{.FuzzyWordCount}}</p> 
+      <p>≈ {{.FuzzyWordCount}}</p>
     </section>
     {{with .Params.tags}}
     <section>
-      <h2>Tags</h2> 
-      {{range .}} 
+      <h2>Tags</h2>
+      {{range .}}
         <p>
-          <a href="{{"/tags/" | relLangURL}}{{. | urlize}}"> 
+          <a href="{{"/tags/" | relLangURL}}{{. | urlize}}">
             {{. | humanize}}
-          </a> 
+          </a>
         </p>
       {{end}}
     </section>
     {{end}}
   </aside>
 </div>
+{{with site.RegularPages.Related .}}
+<div id="related">
+  <h2>Related Pages</h2>
+  <ul class="posts">
+    {{range first 5 .}}
+     {{partialCached "card.html" . .Permalink}}
+    {{end}}
+  </ul>
+</div>
+{{end}}
 {{end}}
