@@ -14,6 +14,10 @@ cascade:
     kind: page
   layout: blog
   type: modern
+- target:
+    kind: section
+  type: modern
+  layout: list
 ---
 The Acme Blog
 ============
