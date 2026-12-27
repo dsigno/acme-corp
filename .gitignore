@@ -1,2 +1,4 @@
 public
 *.lock
+# Caché de assets generados por Hugo
+resources/_gen/
